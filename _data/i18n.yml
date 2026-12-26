@@ -1,0 +1,100 @@
+# Interface text in both languages. Page content lives in _pages/es, _projects/es and _data/es.
+en:
+  prefix: ""
+  other: Español
+  other_code: es
+  description: Marcelo Contreras is a robotics and software engineer working on visual SLAM, computer vision and MLOps for autonomous vehicles and drones.
+  skip: Skip to content
+  nav_label: Main
+  projects: Projects
+  publications: Publications
+  resume: Resume
+  contact: Contact
+  news: News
+  see_projects: See my projects
+  email_me: Email me
+  all_with_earlier: All projects, including earlier work
+  all_projects: All projects
+  earlier_projects: Earlier projects
+  about: About me
+  portrait_alt: Marcelo Contreras smiling, in a plum winter jacket, outside a glass building in the snow
+  experience: Experience
+  full_resume: Full resume
+  tools_home: Tools I work with
+  tools: Tools
+  education: Education
+  awards: Awards
+  service: Service
+  languages: Languages
+  download: Download PDF
+  when: When
+  where: Where
+  built_with: Built with
+  read_more: Read more
+  code: Code
+  report: Report (PDF)
+  footer_title: Building something that has to move by itself?
+  footer_text: I'm happy to talk about robotics products, engineering roles and research.
+  resume_pdf: Resume (PDF)
+  demo:
+    alt: Simulation that moves between a map view of a car driving a loop in traffic and a 3D view of a drone surveying the same streets. The path each one estimates while ignoring moving vehicles stays accurate. The path it estimates while trusting everything it sees drifts away.
+    robust: Ignores moving objects
+    naive: Trusts everything it sees
+    error_unit: "off"
+    traffic: Traffic
+    vehicle: vehicle
+    vehicles: vehicles
+    play: Play
+    pause: Pause
+    caption: A car, then a drone above it, each estimating its own path from landmarks. Simulated live in your browser. It's a toy version of the problem from my master's research.
+    code: Read the code
+es:
+  prefix: /es
+  other: English
+  other_code: en
+  description: Marcelo Contreras se dedica a la ingeniería de robótica y software, con trabajo en SLAM visual, visión por computadora y MLOps para vehículos autónomos y drones.
+  skip: Ir al contenido
+  nav_label: Principal
+  projects: Proyectos
+  publications: Publicaciones
+  resume: CV
+  contact: Contacto
+  news: Noticias
+  see_projects: Ver mis proyectos
+  email_me: Escríbeme
+  all_with_earlier: Todos los proyectos, incluidos los anteriores
+  all_projects: Todos los proyectos
+  earlier_projects: Proyectos anteriores
+  about: Sobre mí
+  portrait_alt: Marcelo Contreras sonriendo, con una casaca de invierno color ciruela, frente a un edificio de vidrio en la nieve
+  experience: Experiencia
+  full_resume: CV completo
+  tools_home: Herramientas que uso
+  tools: Herramientas
+  education: Educación
+  awards: Becas
+  service: Servicio académico
+  languages: Idiomas
+  download: Descargar PDF (en inglés)
+  when: Cuándo
+  where: Dónde
+  built_with: Hecho con
+  read_more: Más información
+  code: Código
+  report: Informe (PDF)
+  footer_title: ¿Estás creando algo que tiene que moverse por sí solo?
+  footer_text: Con gusto converso sobre productos de robótica, puestos de ingeniería e investigación.
+  resume_pdf: CV (PDF, en inglés)
+  months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+  demo:
+    alt: Simulación que alterna entre un mapa con un auto que da vueltas en el tráfico y una vista 3D de un dron que recorre las mismas calles. La trayectoria que cada uno estima ignorando los vehículos en movimiento se mantiene precisa. La que estima confiando en todo lo que ve se desvía.
+    robust: Ignora lo que se mueve
+    naive: Confía en todo lo que ve
+    error_unit: de error
+    traffic: Tráfico
+    vehicle: vehículo
+    vehicles: vehículos
+    play: Reproducir
+    pause: Pausar
+    caption: Un auto y luego un dron sobre él, cada uno estimando su propia trayectoria a partir de puntos de referencia. Se simula en vivo en tu navegador. Es una versión de juguete del problema de mi investigación de maestría.
+    code: Ver el código

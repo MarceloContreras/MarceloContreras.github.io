@@ -1,4 +1,5 @@
 ---
+es: "El NODE Lab apareció en la última edición de [IEEE ITS Research Lab](https://ieeexplore.ieee.org/document/10938774)."
 layout: post
 date: 2025-03-28
 inline: true

@@ -1,0 +1,30 @@
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% assign projects = site.projects | where: 'lang', lang | sort: 'order' %}
+{% assign earlier = site.data.earlier_projects %}
+{% if lang == 'es' %}{% assign earlier = site.data.es.earlier_projects %}{% endif %}
+<div class="project-list">
+{% for p in projects %}
+<article>
+<h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+<div>
+<p>{{ p.summary }}</p>
+{% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
+<p class="stack">{{ p.stack | join: ', ' }}</p>
+</div>
+<p class="meta">{{ p.dates }}</p>
+</article>
+{% endfor %}
+</div>
+
+<h2 class="earlier-title">{{ t.earlier_projects }}</h2>
+<div class="briefs">
+{% for p in earlier %}
+<article>
+<h3>{{ p.title }}</h3>
+<p>{{ p.text }}</p>
+<p class="stack">{{ p.stack }}</p>
+<p class="paper-links">{% if p.code %}<a href="{{ p.code }}">{{ t.code }}</a>{% endif %}{% if p.report %}<a href="{{ p.report }}">{{ t.report }}</a>{% endif %}</p>
+</article>
+{% endfor %}
+</div>

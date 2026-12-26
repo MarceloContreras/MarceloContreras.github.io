@@ -1,11 +1,6 @@
 ---
 layout: cv
 permalink: /cv/
-title: cv
-nav: true
-nav_order: 5
+title: Resume
 cv_pdf: resume.pdf
-description:
-toc:
-  sidebar: left
 ---

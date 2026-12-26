@@ -1,69 +1,130 @@
-- title: General Information
-  type: map
-  contents:
-    - name: Full Name
-      value: Marcelo Jafett Contreras Cabrera
-    - name: Date of Birth
-      value: 21st November 2011
-    - name: Languages
-      value: English, Spanish
+# Content for the Resume page and the experience list on the home page.
+# Entries with `home: true` also appear on the home page.
+experience:
+  - role: Software engineer
+    org: Robotic Air Systems
+    place: Lima, Peru
+    dates: October 2026 to present
+    home: true
+    summary: I work on computer vision and MLOps for <a href="https://aerialfences.ai/">Aerial Fences</a>, a drone monitoring platform. Cut mapping error by more than half and made onboard detection four times faster.
+    points:
+      - Work on computer vision and MLOps for <a href="https://aerialfences.ai/">Aerial Fences</a>, a platform that monitors large areas of land using drone flights and AI.
+      - Cut median photo position error from 9.3 m to 4.3 m on a 240-photo test flight, compared with a reference map.
+      - Cut processing time for a 240-photo flight by 37%, from 10.3 to 6.5 minutes.
+      - Made object detection four times faster on embedded hardware, from 5.4 to 1.3 seconds per 60-megapixel photo, while finding the same share of objects.
+  - role: Part-time lecturer
+    org: Universidad de Ingeniería y Tecnología (UTEC)
+    place: Lima, Peru
+    dates: August 2026 to present
+    home: true
+    summary: I teach deep learning and machine learning, and supervise six theses in robotics, vision and AI.
+    points:
+      - Teach Deep Learning and Machine Learning (MT5312) and Movement Mechanisms (MT4003).
+      - Supervise six undergraduate theses in autonomous robotics, computer vision and artificial intelligence.
+  - role: Graduate research assistant
+    org: NODE Lab, University of Alberta
+    place: Edmonton, Canada
+    dates: May 2024 to August 2026
+    home: true
+    summary: Built visual SLAM with under 2 cm of relative drift at 30 ms per update, and supervised seven undergraduates.
+    points:
+      - Built a visual SLAM system for traffic with relative pose drift below 2 cm at a 30 ms average runtime.
+      - Cut trajectory error by 31% and 36% for two agents by merging their maps.
+      - Developed perception and motion planning for outdoor mobile robots and autonomous vehicles.
+      - Worked with six graduate researchers and supervised seven undergraduates building real-time localization and tracking modules.
+      - Contributed to lab research published in IEEE T-IV and at IEEE ITSC.
+  - role: Research visitor
+    org: Institute of Measurement and Control Systems (MRT), KIT
+    place: Karlsruhe, Germany
+    dates: July to August 2025
+    home: true
+    summary: Built a learned driving policy 15% faster at simulated intersections than the next best method. Paper accepted at IEEE ITSC 2026.
+    points:
+      - Developed a learned driving policy that averaged 15% higher speed than the next best method at simulated intersections, over 500 test runs.
+      - First author of the resulting paper, accepted at IEEE ITSC 2026.
+      - Implemented a trajectory planner for real-time operation.
+  - role: Teaching assistant
+    org: University of Alberta
+    place: Edmonton, Canada
+    dates: January to April 2025
+    points:
+      - Helped design ten lectures on machine learning, statistics and data science for ENG-M 670.
+      - Led tutorials and office hours, and supported Python and TensorFlow implementation, debugging and model evaluation.
+  - role: Local organizer and web developer
+    org: IEEE Intelligent Transportation Systems Conference (ITSC) 2024
+    place: Edmonton, Canada
+    dates: March to September 2024
+    home: true
+    summary: Built the ticketing system that registered 700 participants, and designed and ran the <a href="https://ieee-itsc.org/2024/">conference website</a>.
+    points:
+      - Built a ticketing system to register 700 participants for the conference and banquet, using FastAPI, JavaScript, CSS and Google Drive.
+      - Designed and maintained the <a href="https://ieee-itsc.org/2024/">official conference website</a>, with registration steps, news, author instructions and venue details.
+  - role: Workshop organizer
+    org: ROAM workshop, ECCV 2024
+    place: Remote
+    dates: May to September 2024
+    points:
+      - Designed a challenge track with the organizing team to measure how well object detectors withstand adversarial patch attacks, with a USD 500 prize.
+      - Built the competition space on Hugging Face with a Gradio front end, supporting Ultralytics and DETR models.
+  - role: Research intern
+    org: NODE Lab, University of Alberta
+    place: Edmonton, Canada
+    dates: January 2023 to April 2024
+    points:
+      - Implemented visual-odometry feature extraction, dynamic-object filtering and back-end optimization.
+      - Trained and evaluated YOLACT segmentation and YOLOv5 detection models on Edmonton driving data.
+      - Led six computer-science undergraduates building a 3D object detector.
+  - role: Research assistant
+    org: Brain-Computer Interface Group, UTEC
+    place: Lima, Peru
+    dates: August 2022 to present
+    points:
+      - Raised EEG classification accuracy by 5 to 15% across datasets with a model that holds up better under noise.
+      - Cut neural-network training time by 50% without reducing accuracy.
+  - role: Control engineer
+    org: Vultur Robotics
+    place: Lima, Peru
+    dates: February 2022 to April 2023
+    home: true
+    summary: Wrote control software for a six-axis search-and-rescue robot arm, running in real time on embedded hardware.
+    points:
+      - Developed control algorithms for a six-degree-of-freedom search-and-rescue robotic arm.
+      - Implemented and tested control software on embedded hardware for real-time execution.
+      - Built a command and monitoring application linking a microcontroller with a computer terminal.
 
-- title: Education
-  type: time_table
-  contents:
-    - title: MsC
-      institution: University of Alberta, Edmonton, Canada
-      year: 2024
-      description:
-        - Major in Mechanical Engineering
-        - Researching in autonomous navigation in challenging environments
-        - Under the supervision of Dr.Ing.Ehsan Hashemi
-    - title: BsC
-      institution: Universidad de Ingenieria y Tecnologia, Lima, Peru
-      year: 2019
-      description:
-        - Major in Mechatronics Engineering
-        - Minor in Robotics
+education:
+  - role: MSc in Mechanical Engineering
+    org: University of Alberta
+    place: Edmonton, Canada
+    dates: May 2024 to August 2026
+    points:
+      - Research on reliable autonomous navigation in the NODE Lab, advised by Prof. Ehsan Hashemi.
+  - role: BSc in Mechatronics Engineering, minor in Robotics
+    org: Universidad de Ingeniería y Tecnología (UTEC)
+    place: Lima, Peru
+    dates: March 2019 to December 2023
+    points:
+      - Graduated in the top 10% of the program.
+      - "Thesis: Fuzzy-SSVEPformer, classifying visual brain signals with a neuro-fuzzy transformer."
 
-- title: Experience
-  type: time_table
-  contents:
-    - title: Graduate Research Assistant
-      institution: NODE Lab, University of Alberta
-      year: 2024 - now
-    - title: Research Assistant
-      institution: BCI Group, Universidad de Ingenieria y Tecnologia
-      year: 2022 - now
-    - title: Visiting scholar 
-      institution: NODE Lab, University of Alberta
-      year: 2023
-    - title: Control engineer
-      institution: Vultur Robotics, Lima, Peru
-      year: 2022 - 2023
-      
-- title: Honors and Awards
-  type: time_table
-  contents:
-    - year: 2024
-      items: 
-        - University of Alberta (UofA) Recruitment Scholarship May/Spring  
-    - year: 2023
-      items: 
-        - Emerging Leaders in the Americas Program (ELAP) Scholarship 
+skills:
+  - name: Languages
+    items: Python, C++ (17 and 20), CUDA, JavaScript, MATLAB, Bash
+  - name: SLAM and geometry
+    items: Bundle adjustment, Ceres, GTSAM, g2o, Eigen, OpenCV
+  - name: Computer vision and ML
+    items: PyTorch, YOLO, Hugging Face, Stable-Baselines3
+  - name: MLOps and deployment
+    items: Docker, GitHub Actions, NVIDIA Jetson, Weights & Biases
+  - name: Robotics and web
+    items: ROS 1 and 2, CMake, FastAPI, Gradio
 
-- title: Academic Interests
-  type: nested_list
-  contents:
-    - title: Perception for autonomous navigation
-      items: 
-        - Dynamic and Semantic V-SLAM/VO
-        - Factor graphs for sensor fusion
-    - title: Motion planning
-      items:
-        - Uncertainty-aware planning
-        - Reinforcement learning (RL)
+awards:
+  - University of Alberta Recruitment Scholarship, 2024 (CAD 5,000)
+  - Emerging Leaders in the Americas Program (ELAP) scholarship, Government of Canada, 2023 (CAD 8,200)
 
-- title: Other Interests
-  type: list
-  contents:
-    - <u>Hobbies:</u> Guitar, Latin american literature, 90's cinema 
+service:
+  - Workshop organizer at the IEEE Intelligent Vehicles Symposium (IV) and the European Conference on Computer Vision (ECCV), including <a href="https://sites.google.com/view/roameccv2024/home">ROAM at ECCV 2024</a>
+  - Reviewer for IEEE T-VT, T-IV, T-ITS and ITSC
+
+languages: Spanish (native), English (proficient)

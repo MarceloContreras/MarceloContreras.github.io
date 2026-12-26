@@ -1,0 +1,17 @@
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+<figure class="demo" id="drive-demo" data-play="{{ t.demo.play }}" data-pause="{{ t.demo.pause }}" data-vehicle="{{ t.demo.vehicle }}" data-vehicles="{{ t.demo.vehicles }}">
+  <canvas width="1000" height="700" role="img" aria-label="{{ t.demo.alt }}"></canvas>
+  <div class="demo-panel">
+    <ul class="legend">
+      <li><span class="key key-robust"></span>{{ t.demo.robust }}: <output data-out="robust">0.0 m</output> {{ t.demo.error_unit }}</li>
+      <li><span class="key key-naive"></span>{{ t.demo.naive }}: <output data-out="naive">0.0 m</output> {{ t.demo.error_unit }}</li>
+    </ul>
+    <div class="controls">
+      <label for="traffic">{{ t.demo.traffic }}</label>
+      <input id="traffic" type="range" min="0" max="8" step="1" value="5" aria-valuetext="5 {{ t.demo.vehicles }}">
+      <button type="button" data-toggle>{{ t.demo.pause }}</button>
+    </div>
+  </div>
+  <figcaption>{{ t.demo.caption }} <a href="{{ '/assets/js/drive-demo.js' | relative_url }}">{{ t.demo.code }}</a></figcaption>
+</figure>

@@ -1,4 +1,5 @@
 ---
+es: "**Artículo aceptado en SMC 2024:** nuestro trabajo *EEG-TCF2Net: A Novel Deep Interval Type-2 Fuzzy Model for Decoding SSVEP in Brain-Computer Interfaces* fue aceptado en IEEE SMC 2024 como artículo regular de conferencia."
 layout: post
 date: 2024-10-07
 inline: true
