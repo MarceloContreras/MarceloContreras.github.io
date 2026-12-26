@@ -1,4 +1,5 @@
 ---
+es: "Organizamos con éxito la 27.ª conferencia [IEEE ITSC](https://ieee-itsc.org/2024/) en Edmonton, del 24 al 27 de septiembre."
 layout: post
 date: 2024-09-27
 inline: true

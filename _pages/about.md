@@ -1,23 +1,16 @@
 ---
 layout: about
-title: about
+title: Home
 permalink: /
-subtitle: Perception engineering | vSLAM | DL | Motion planning
-
-profile:
-  align: right
-  image: marcelo_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    MsC student at University of Alberta 
-    Researcher at NODE Lab 
-
-news: true  # includes a list of news items
-latest_posts: false  # includes a list of the newest posts
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true  # includes social icons at the bottom of the page
+headline: Robots that know where they are, even when everything around them moves
+intro: "I'm Marcelo Contreras, a robotics and software engineer. In my research I built visual SLAM for traffic, with under 2 cm of relative drift in real time. Today, at Robotic Air Systems, I make computer vision for drones more accurate and faster."
+projects_intro: "From vehicles that find their way through traffic to drones that monitor land from above. Each project starts with what it achieved."
 ---
 
-I am currently a Master's student at University of Alberta working with Professor [Ehsan Hashemi](https://sites.google.com/ualberta.ca/networked-optimization-diagnos/about-us) as part of the [NODE Lab](https://sites.google.com/view/ehsan-hashemi-uwaterloo/home). My research intends to develop *reliable autonomous navigation systems* for *adversarial scenarios* (dynamic surrondings, light conditions and weather) and lies as a mixture of **SLAM**, **Graph Optimization**, **Deep Learning (DL)** and **State Estimation**. I started at NODE Lab as visiting scholar in 2023, supported by the [ELAP](https://www.educanada.ca/scholarships-bourses/can/institutions/elap-pfla.aspx?lang=eng) scholarship granted by Canadian government. 
+I like problems where a camera has to make sense of a moving world, and where the answer has to run on real hardware.
 
-Previously, I received my Bachelor's degree in Mechatronics Engineering with a minor in robotics from the Universidad de Ingenieria y Tecnologia, Lima, Peru in 2023. My thesis was focused on *electroencephalography (EEG) decoding* for stimulus prediction through a **Transformer DNN** fused with **Interval Fuzzy Type-2 (IFT2)** units that can handle uncertainties and improve predictions, and it was supervised by Professor [Christian Flores](https://scholar.google.com/citations?user=kHwwJn4AAAAJ&hl=pt-BR)
+At the University of Alberta's [NODE Lab](https://sites.google.com/view/ehsan-hashemi-uwaterloo/home) I did my master's on visual SLAM for vehicles in traffic, with a research stay at the Karlsruhe Institute of Technology in Germany. It taught me to measure everything: how far off, how fast, and on what hardware.
+
+Now, in Lima, I'm a software engineer at Robotic Air Systems, working on [Aerial Fences](https://aerialfences.ai/), a platform that monitors large areas of land using drone flights and AI. I bring the same habits to computer vision and MLOps there. I also teach machine learning part-time at UTEC.
+
+Away from work, I play guitar, read Latin American literature and watch 90s films.

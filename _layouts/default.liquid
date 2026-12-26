@@ -1,6 +1,13 @@
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% comment %} The same page in the other language, or that language's home page if there is none. {% endcomment %}
+{% if lang == 'es' %}{% assign other_url = page.url | remove_first: '/es' %}{% else %}{% assign other_url = page.url | prepend: '/es' %}{% endif %}
+{% assign twin_pages = site.pages | where: 'url', other_url %}
+{% assign twin_projects = site.projects | where: 'url', other_url %}
+{% assign twins = twin_pages.size | plus: twin_projects.size %}
+{% if twins == 0 %}{% if lang == 'es' %}{% assign other_url = '/' %}{% else %}{% assign other_url = '/es/' %}{% endif %}{% endif %}
 <!doctype html>
-<html lang="{{ site.lang }}">
-  <!-- Head -->
+<html lang="{{ lang }}">
   <head>
     {% if page.redirect %}
       {% if page.redirect == true %}
@@ -12,66 +19,22 @@
       {% endif %}
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
-    {% include head.liquid %}
+    {% include metadata.liquid %}
+    <meta name="theme-color" content="#e7eef5">
+    <link rel="icon" href="{{ '/assets/img/' | append: site.icon | relative_url }}">
+    <link rel="canonical" href="{{ page.url | remove: 'index.html' | absolute_url }}">
+    {% if twins > 0 %}
+      <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+      <link rel="alternate" hreflang="{{ t.other_code }}" href="{{ other_url | absolute_url }}">
+    {% endif %}
+    <link rel="preload" href="{{ '/assets/fonts/overpass-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
   </head>
-
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <!-- Header -->
+  <body>
+    <a class="skip" href="#main">{{ t.skip }}</a>
     {% include header.liquid %}
-
-    <!-- Content -->
-    <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-          </div>
-        {% endif %}
-      {% else %}
-        {{ content }}
-      {% endif %}
-    </div>
-
-    <!-- Footer -->
+    <main id="main">{{ content }}</main>
     {% include footer.liquid %}
-
-    <!-- JavaScripts -->
-    {% include scripts/jquery.liquid %}
-    {% include scripts/bootstrap.liquid %}
-    {% include scripts/masonry.liquid %}
-    {% include scripts/mermaid.liquid %}
-    {% include scripts/diff2html.liquid %}
-    {% include scripts/leaflet.liquid %}
-    {% include scripts/chartjs.liquid %}
-    {% include scripts/echarts.liquid %}
-    {% include scripts/vega.liquid %}
-    {% include scripts/tikzjax.liquid %}
-    {% include scripts/typograms.liquid %}
-    {% include scripts/misc.liquid %}
-    {% include scripts/badges.liquid %}
-    {% include scripts/mathjax.liquid %}
-    {% include scripts/pseudocode.liquid %}
     {% include scripts/analytics.liquid %}
-    {% include scripts/progressBar.liquid %}
-    {% include scripts/wechatModal.liquid %}
-    {% include scripts/imageLayouts.liquid %}
-    {% include scripts/jekyll_tabs.liquid %}
-    {% include scripts/back_to_top.liquid %}
-    {% include scripts/search.liquid %}
   </body>
 </html>

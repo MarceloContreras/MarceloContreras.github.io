@@ -1,0 +1,9 @@
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% assign skills = site.data.cv.skills %}{% if lang == 'es' %}{% assign skills = site.data.es.cv.skills %}{% endif %}
+<dl class="skills">
+  {% for s in skills %}
+    <dt>{{ s.name }}</dt>
+    <dd>{{ s.items }}</dd>
+  {% endfor %}
+</dl>

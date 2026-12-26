@@ -1,0 +1,31 @@
+- title: Unified navigation for TurtleBot 3
+  text: Perception, localization and planning in one ROS pipeline. Combines an ORB-SLAM static map with YOLO person detection to plan around moving people.
+  stack: C++, Python, ROS, PyTorch, Gazebo
+  code: https://github.com/MarceloContreras/Autonomous-Nav
+  report: /assets/pdf/RAu_proyecto-compressed%20(1).pdf
+- title: Fuzzy transformer for EEG decoding
+  text: My BSc thesis. Classifies brain signals from EEG, with 5 to 15% higher accuracy across datasets.
+  stack: Python, PyTorch, SciPy
+  code: https://github.com/MarceloContreras/FuzzySSVEPFormer
+- title: Shrimp feeding with computer vision
+  text: Tank-mounted cameras measure food density and control the feeder on low-cost hardware. I handled food segmentation and the link between the Raspberry Pi and the microcontroller.
+  stack: Python, OpenCV, Raspberry Pi, I2C
+  report: /assets/pdf/Informe_Final___DSM.pdf
+- title: Spot arm with seven degrees of freedom
+  text: Added a joint to the Boston Dynamics Spot arm in simulation, with kinematics and two controllers.
+  stack: ROS, C++, Python, Fusion 360, Gazebo
+  code: https://github.com/MarceloContreras/FR_proyecto
+  report: /assets/pdf/FRobotica_Proyecto%20(1).pdf
+- title: Nonlinear control for an electric vehicle
+  text: Three speed controllers compared in simulation. The adaptive one reached the target speed with no overshoot or steady-state error, in about 11.5 seconds; the fastest settled in 4.9.
+  stack: MATLAB
+  report: /assets/pdf/Control_no_lineal_Proyecto.pdf
+- title: Lunar lander with reinforcement learning
+  text: A learned policy that lands the craft inside the target zone. The demonstration run scored 237, where a complete landing is worth about 200.
+  stack: Python, TensorFlow, Gym
+  report: /assets/pdf/Robotica_Avanzada.pdf
+- title: Eight-bar linkages for exoskeletons
+  text: Leg mechanisms fitted to recorded human gait, comparing gradient, mesh-search and stochastic optimizers.
+  stack: MATLAB, Fusion 360
+  code: https://github.com/MarceloContreras/Proyecto-Mecanismos
+  report: /assets/pdf/PROYECTO_FINAL_MECANISMOS.pdf

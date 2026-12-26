@@ -1,0 +1,31 @@
+- title: Navegación unificada para TurtleBot 3
+  text: Percepción, localización y planificación en un solo sistema de ROS. Combina un mapa estático de ORB-SLAM con detección de personas con YOLO para planificar entre gente en movimiento.
+  stack: C++, Python, ROS, PyTorch, Gazebo
+  code: https://github.com/MarceloContreras/Autonomous-Nav
+  report: /assets/pdf/RAu_proyecto-compressed%20(1).pdf
+- title: Transformer difuso para decodificar EEG
+  text: Mi tesis de bachillerato. Clasifica señales cerebrales de EEG, con entre 5 y 15% más de exactitud según el conjunto de datos.
+  stack: Python, PyTorch, SciPy
+  code: https://github.com/MarceloContreras/FuzzySSVEPFormer
+- title: Alimentación de camarones con visión por computadora
+  text: Cámaras en el tanque miden la densidad de alimento y controlan el alimentador con hardware de bajo costo. Me encargué de segmentar el alimento y de conectar la Raspberry Pi con el microcontrolador.
+  stack: Python, OpenCV, Raspberry Pi, I2C
+  report: /assets/pdf/Informe_Final___DSM.pdf
+- title: Brazo de Spot con siete grados de libertad
+  text: Una articulación adicional para el brazo de Spot, de Boston Dynamics, en simulación, con su cinemática y dos controladores.
+  stack: ROS, C++, Python, Fusion 360, Gazebo
+  code: https://github.com/MarceloContreras/FR_proyecto
+  report: /assets/pdf/FRobotica_Proyecto%20(1).pdf
+- title: Control no lineal para un vehículo eléctrico
+  text: Tres controladores de velocidad comparados en simulación. El adaptativo alcanzó la velocidad deseada sin sobreimpulso ni error estacionario, en unos 11.5 segundos; el más rápido se estabilizó en 4.9.
+  stack: MATLAB
+  report: /assets/pdf/Control_no_lineal_Proyecto.pdf
+- title: Aterrizaje lunar con aprendizaje por refuerzo
+  text: Una política aprendida que aterriza la nave dentro de la zona objetivo. La demostración obtuvo 237 puntos; un aterrizaje completo vale unos 200.
+  stack: Python, TensorFlow, Gym
+  report: /assets/pdf/Robotica_Avanzada.pdf
+- title: Mecanismos de ocho barras para exoesqueletos
+  text: Mecanismos de pierna ajustados a la marcha humana registrada, comparando optimizadores de gradiente, de búsqueda por malla y estocásticos.
+  stack: MATLAB, Fusion 360
+  code: https://github.com/MarceloContreras/Proyecto-Mecanismos
+  report: /assets/pdf/PROYECTO_FINAL_MECANISMOS.pdf
