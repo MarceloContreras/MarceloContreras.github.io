@@ -5,7 +5,9 @@
 {% assign twin_pages = site.pages | where: 'url', other_url %}
 {% assign twin_projects = site.projects | where: 'url', other_url %}
 {% assign twins = twin_pages.size | plus: twin_projects.size %}
-{% if twins == 0 %}{% if lang == 'es' %}{% assign other_url = '/' %}{% else %}{% assign other_url = '/es/' %}{% endif %}{% endif %}
+{% if twins == 0 -%}
+  {%- if lang == 'es' %}{% assign other_url = '/' %}{% else %}{% assign other_url = '/es/' %}{% endif -%}
+{%- endif %}
 <!doctype html>
 <html lang="{{ lang }}">
   <head>

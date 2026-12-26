@@ -1,6 +1,13 @@
 {% assign lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[lang] %}
-<figure class="demo" id="drive-demo" data-play="{{ t.demo.play }}" data-pause="{{ t.demo.pause }}" data-vehicle="{{ t.demo.vehicle }}" data-vehicles="{{ t.demo.vehicles }}">
+<figure
+  class="demo"
+  id="drive-demo"
+  data-play="{{ t.demo.play }}"
+  data-pause="{{ t.demo.pause }}"
+  data-vehicle="{{ t.demo.vehicle }}"
+  data-vehicles="{{ t.demo.vehicles }}"
+>
   <canvas width="1000" height="700" role="img" aria-label="{{ t.demo.alt }}"></canvas>
   <div class="demo-panel">
     <ul class="legend">
@@ -13,5 +20,8 @@
       <button type="button" data-toggle>{{ t.demo.pause }}</button>
     </div>
   </div>
-  <figcaption>{{ t.demo.caption }} <a href="{{ '/assets/js/drive-demo.js' | relative_url }}">{{ t.demo.code }}</a></figcaption>
+  <figcaption>
+    {{ t.demo.caption }}
+    <a href="{{ '/assets/js/drive-demo.js' | relative_url }}">{{ t.demo.code }}</a>
+  </figcaption>
 </figure>

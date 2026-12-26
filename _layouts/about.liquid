@@ -4,7 +4,8 @@ layout: default
 {% assign lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[lang] %}
 {% assign projects = site.projects | where: 'lang', lang | sort: 'order' %}
-{% assign cv = site.data.cv %}{% if lang == 'es' %}{% assign cv = site.data.es.cv %}{% endif %}
+{% assign cv = site.data.cv -%}
+{%- if lang == 'es' %}{% assign cv = site.data.es.cv %}{% endif %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -27,25 +28,44 @@ layout: default
       {% if p.home == 'large' %}
         <article class="feature{% if p.image_shape == 'tall' %} feature-tall{% endif %}">
           <a class="feature-media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ p.image | relative_url }}" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}>
+            <img
+              src="{{ p.image | relative_url }}"
+              alt=""
+              {% unless forloop.first %}
+                loading="lazy"
+              {% endunless %}
+            >
           </a>
           <div class="feature-copy">
-            <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+            <h3>
+              <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            </h3>
             <p class="meta">{{ p.where }}</p>
             <p>{{ p.summary }}</p>
-            {% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
+            {% if p.result %}
+              <p class="result">{{ p.result }}</p>
+            {% endif %}
             <p class="stack">{{ p.stack | join: ', ' }}</p>
           </div>
         </article>
       {% endif %}
     {% endfor %}
   </div>
-  <p><a class="text-link" href="{{ t.prefix | append: '/projects/' | relative_url }}">{{ t.all_with_earlier }}</a></p>
+  <p>
+    <a class="text-link" href="{{ t.prefix | append: '/projects/' | relative_url }}">{{ t.all_with_earlier }}</a>
+  </p>
 </section>
 
 <section class="band">
   <div class="wrap about-grid">
-    <img class="portrait" src="{{ '/assets/img/marcelo_portrait.jpg' | relative_url }}" width="715" height="845" loading="lazy" alt="{{ t.portrait_alt }}">
+    <img
+      class="portrait"
+      src="{{ '/assets/img/marcelo_portrait.jpg' | relative_url }}"
+      width="715"
+      height="845"
+      loading="lazy"
+      alt="{{ t.portrait_alt }}"
+    >
     <div class="prose">
       <h2>{{ t.about }}</h2>
       {{ content }}
@@ -61,13 +81,21 @@ layout: default
         {% if job.home %}
           <li>
             <h3>{{ job.role }}</h3>
-            <p class="meta">{{ job.org }}<br>{{ job.dates }}</p>
-            {% if job.summary %}<p>{{ job.summary }}</p>{% endif %}
+            <p class="meta">
+              {{ job.org -}}
+              <br>
+              {{ job.dates }}
+            </p>
+            {% if job.summary %}
+              <p>{{ job.summary }}</p>
+            {% endif %}
           </li>
         {% endif %}
       {% endfor %}
     </ol>
-    <p><a class="text-link" href="{{ t.prefix | append: '/cv/' | relative_url }}">{{ t.full_resume }}</a></p>
+    <p>
+      <a class="text-link" href="{{ t.prefix | append: '/cv/' | relative_url }}">{{ t.full_resume }}</a>
+    </p>
   </div>
   <div>
     <h2>{{ t.tools_home }}</h2>
