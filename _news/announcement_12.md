@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-**Paper accepted@MDPI Sensors**: Our work on *Design of a 3D High-Definition Map Visualizer for Pose Estimation and Autonomous Navigation in Dynamic Environments* was accepted to MDPI Sensors
+**Paper accepted@MDPI Sensors**: Our work on _Design of a 3D High-Definition Map Visualizer for Pose Estimation and Autonomous Navigation in Dynamic Environments_ was accepted to MDPI Sensors

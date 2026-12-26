@@ -7,7 +7,14 @@
     {% for item in nav %}
       {% assign parts = item | split: ':' %}
       {% assign key = parts[0] %}
-      <a href="{{ t.prefix | append: parts[1] | relative_url }}" {% if page.url contains parts[1] %}aria-current="page"{% endif %}>{{ t[key] }}</a>
+      <a
+        href="{{ t.prefix | append: parts[1] | relative_url }}"
+        {% if page.url contains parts[1] %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{- t[key] -}}
+      </a>
     {% endfor %}
     <a href="#contact">{{ t.contact }}</a>
     <a class="lang-switch" href="{{ other_url | relative_url }}" lang="{{ t.other_code }}" hreflang="{{ t.other_code }}">{{ t.other }}</a>

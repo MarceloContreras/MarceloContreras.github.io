@@ -2,10 +2,16 @@
   {% for job in include.entries %}
     <article class="cv-entry">
       <h3>{{ job.role }}</h3>
-      <p class="meta">{{ job.org }}, {{ job.place }}<br>{{ job.dates }}</p>
+      <p class="meta">
+        {{ job.org }}, {{ job.place -}}
+        <br>
+        {{ job.dates }}
+      </p>
       {% if job.points %}
         <ul>
-          {% for point in job.points %}<li>{{ point }}</li>{% endfor %}
+          {% for point in job.points %}
+            <li>{{ point }}</li>
+          {% endfor %}
         </ul>
       {% endif %}
     </article>

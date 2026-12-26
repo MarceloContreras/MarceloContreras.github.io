@@ -3,11 +3,14 @@ layout: default
 ---
 {% assign lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[lang] %}
-{% assign cv = site.data.cv %}{% if lang == 'es' %}{% assign cv = site.data.es.cv %}{% endif %}
+{% assign cv = site.data.cv -%}
+{%- if lang == 'es' %}{% assign cv = site.data.es.cv %}{% endif %}
 <div class="wrap page">
   <header>
     <h1>{{ page.title }}</h1>
-    <p><a class="button" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}">{{ t.download }}</a></p>
+    <p>
+      <a class="button" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}">{{ t.download }}</a>
+    </p>
   </header>
   <section class="cv-section">
     <h2>{{ t.experience }}</h2>
@@ -24,13 +27,17 @@ layout: default
   <section class="cv-section">
     <h2>{{ t.awards }}</h2>
     <ul class="prose">
-      {% for a in cv.awards %}<li>{{ a }}</li>{% endfor %}
+      {% for a in cv.awards %}
+        <li>{{ a }}</li>
+      {% endfor %}
     </ul>
   </section>
   <section class="cv-section">
     <h2>{{ t.service }}</h2>
     <ul class="prose">
-      {% for a in cv.service %}<li>{{ a }}</li>{% endfor %}
+      {% for a in cv.service %}
+        <li>{{ a }}</li>
+      {% endfor %}
     </ul>
   </section>
   <section class="cv-section">

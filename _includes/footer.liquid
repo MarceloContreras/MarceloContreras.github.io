@@ -11,8 +11,12 @@
       <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a></li>
       <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
       <li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></li>
-      <li><a href="{{ '/assets/pdf/resume.pdf' | relative_url }}">{{ t.resume_pdf }}</a></li>
-      <li><a href="{{ t.prefix | append: '/news/' | relative_url }}">{{ t.news }}</a></li>
+      <li>
+        <a href="{{ '/assets/pdf/resume.pdf' | relative_url }}">{{ t.resume_pdf }}</a>
+      </li>
+      <li>
+        <a href="{{ t.prefix | append: '/news/' | relative_url }}">{{ t.news }}</a>
+      </li>
     </ul>
   </div>
 </footer>
