@@ -16,6 +16,8 @@ image: assets/img/projects/dynamic-slam.png
 image_alt: Vista de una calle de Edmonton desde un auto. Los edificios y el tronco de un árbol están en verde; los autos en movimiento, no.
 caption: Máscaras semánticas sobre datos de conducción en Edmonton, del artículo anterior DynaNav-SVO. El verde marca las partes estáticas de la escena.
 links:
+  - label: Demostración 3D interactiva (en inglés)
+    url: /dynanavslam/
   - label: Artículo de DynaNav-SVO (IEEE T-IV)
     url: https://ieeexplore.ieee.org/abstract/document/10561598
   - label: Primera versión (IEEE ITSC 2023)
@@ -31,6 +33,10 @@ Un vehículo que navega con cámara calcula su movimiento observando cómo cambi
 ## Resultado
 
 El sistema mantiene la deriva relativa de pose por debajo de 2 cm y funciona en tiempo real, con 30 ms en promedio. Lo evalué en dos bancos de prueba públicos, KITTI Tracking y OMD, y con datos de conducción de la Universidad de Alberta.
+
+## Míralo en acción
+
+La [demostración 3D interactiva](/dynanavslam/) (en inglés) muestra dos grabaciones reales: un recorrido por un cruce con tráfico y [cuatro cajas que se balancean](/dynanavslam/#boxes) alrededor de una cámara en movimiento. En cada una, el video avanza junto a la escena 3D y los resultados se comparan con mediciones de referencia.
 
 ## Qué desarrollé
 

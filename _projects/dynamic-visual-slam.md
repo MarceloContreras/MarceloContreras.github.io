@@ -14,6 +14,8 @@ image: assets/img/projects/dynamic-slam.png
 image_alt: Street view from a car in Edmonton. Buildings and a tree trunk are shaded green; the moving cars are not.
 caption: Semantic masks on Edmonton driving data, from the earlier DynaNav-SVO paper. Green marks static parts of the scene.
 links:
+  - label: Interactive 3D replay
+    url: /dynanavslam/
   - label: DynaNav-SVO paper (IEEE T-IV)
     url: https://ieeexplore.ieee.org/abstract/document/10561598
   - label: First version (IEEE ITSC 2023)
@@ -29,6 +31,10 @@ A vehicle that navigates by camera works out its own motion by watching how the 
 ## Result
 
 The system keeps relative pose drift below 2 cm and runs in real time, at 30 ms on average. I evaluated it on two public benchmarks, KITTI Tracking and OMD, and on driving data from the University of Alberta.
+
+## See it run
+
+The [interactive 3D replay](/dynanavslam/) shows two real recordings: a drive through a busy junction, and [four boxes swinging](/dynanavslam/#boxes) around a moving camera. Each one plays the video beside the 3D scene and compares the results with reference measurements.
 
 ## What I built
 
