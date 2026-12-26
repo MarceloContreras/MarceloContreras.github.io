@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DynaNavSLAM replays</title>
+<meta name="description" content="Interactive landing page for DynaNavSLAM, software that maps its surroundings from cameras while tracking moving things. Switch between a street drive and a room of swinging boxes, each a synced video and 3D point-cloud replay. Change views, drag to look around, and see speeds, spins and paths checked against reference measurements. White look with road-sign blue and red.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a26);--ink:light-dark(#15191d,#eef3f7);--soft:light-dark(#525b64,#a9b7c4);--line:light-dark(#d5dade,#2b3b4a);--blue:light-dark(#0b5cab,#5aa9f5);--red:light-dark(#d0141e,#ff5a55);--sign:#0b4f94}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"DIN Alternate","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(33px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+.lead{max-width:62ch;margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;padding:24px max(4vw,16px)}
+.film{position:relative;overflow:hidden;background:#222;aspect-ratio:1104/334}
+.film video,.film img,.film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}[hidden]{display:none!important}
+.film i{position:absolute;border:2px solid #ff3b3b;transform:translate(-50%,-50%);display:none}
+.film b{position:absolute;left:-2px;bottom:100%;background:#d0141e;color:#fff;font:600 13px/1 Overpass,sans-serif;padding:4px 5px 2px;white-space:nowrap}
+.film .dn b{bottom:auto;top:100%}
+#stage{position:relative;height:clamp(360px,60vh,680px);border-top:1px solid var(--line);overflow:hidden;cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}#stage canvas{display:block}
+#stage span{position:absolute;left:0;top:0;background:var(--red);color:light-dark(#fff,#1a0505);font:600 14px/1 Overpass,sans-serif;padding:5px 7px 3px;white-space:nowrap;display:none;pointer-events:none}
+#stage span.me{background:var(--blue);color:light-dark(#fff,#04121f)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--soft);pointer-events:none}
+.scenes .back{margin-left:auto;padding:12px 0}.scenes{display:flex;flex-wrap:wrap;gap:6px;padding:16px max(4vw,16px) 0}
+body[data-scene=street] [data-s=boxes],body[data-scene=boxes] [data-s=street]{display:none!important}
+[data-scene=boxes] .top .film{aspect-ratio:4/3;width:min(100%,470px);justify-self:end}
+.room .film{aspect-ratio:4/3}.film .dot{width:16px!important;height:16px!important;border:3px solid #fff;background:#d0141e;border-radius:50%}.film .dot b{left:50%;transform:translateX(-50%);bottom:calc(100% + 5px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}.trio p{margin-top:6px}.trio h3{margin-top:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,80px)}.pair svg{display:block;width:100%;height:300px;margin-top:28px}.pair path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.hold{display:grid;gap:14px;margin-top:28px}.hold div{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:12px;align-items:center;font-weight:600}.hold u{display:block;height:30px;background:linear-gradient(var(--blue),var(--blue)) no-repeat var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px max(4vw,16px);border-block:1px solid var(--line)}
+button{font:600 16px/1 Overpass,sans-serif;min-height:44px;padding:3px 16px 0;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;cursor:pointer}
+button:hover{border-color:currentColor}
+#play{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#04121f);min-width:92px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#seek{flex:1 1 200px;height:44px;accent-color:var(--blue)}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.live{display:flex;flex-wrap:wrap;gap:4px 28px;padding:12px max(4vw,16px) 0;color:var(--soft);font-size:16px}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:clamp(36px,5vw,64px);margin-top:40px}
+.steps figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(16px,3vw,44px);align-items:center}
+.steps p{margin-top:8px}
+.blue{background:var(--sign);color:#fff}
+.speeds{margin-top:36px;display:grid;gap:18px}
+.speeds div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;align-items:center}
+.speeds u{display:block;text-decoration:none;height:24px;line-height:26px;font-size:15px;font-weight:600;padding-left:8px;white-space:nowrap;margin:2px 0}
+.speeds .a{background:#fff;color:#0b4f94}.speeds .z{background:#7db4e6;color:#062b52}
+.speeds .off .a{background:#ffd23e;color:#2b2100}
+.note{font-size:15px;max-width:72ch;margin-top:26px;opacity:.88}
+.key{font-weight:600}
+.drives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px;margin-top:36px}
+.drives svg{display:block;width:100%;height:110px;overflow:visible}
+.drives path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.drives p{font-size:16px;margin-top:8px}.drives .on path:last-child{stroke:var(--red)!important}
+.time{display:flex;height:64px;margin-top:32px;font-weight:600;border:2px solid var(--ink)}
+.time div{padding:20px 12px 0;line-height:1.2;white-space:nowrap}.time div:first-child{background:var(--blue);color:light-dark(#fff,#04121f);width:41%}
+footer{border-top:1px solid var(--line)}footer h2{font-size:26px}footer .in{display:grid;grid-template-columns:1fr 2fr;gap:20px 48px}footer p+p{margin-top:12px}footer p{font-size:16px;max-width:72ch}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:820px){.top,.steps figure,footer .in{grid-template-columns:minmax(0,1fr)}.drives{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}.steps figcaption{order:-1}#stage{height:clamp(320px,52vh,520px)}.trio,.pair{grid-template-columns:minmax(0,1fr)}[data-scene=boxes] .top .film{justify-self:start}}
+@media(max-width:520px){.drives{grid-template-columns:minmax(0,1fr)}.speeds div{grid-template-columns:minmax(0,1fr)}.film b{font-size:13px;padding:3px 4px 1px}}
+</style></head><body data-scene="street">
+<main>
+<div class="scenes" role="group" aria-label="Scene"><button data-scene-btn="street" aria-pressed="true">Street</button><button data-scene-btn="boxes" aria-pressed="false">Swinging boxes</button><a class="back" href="/projects/dynamic-visual-slam/">About the project</a></div>
+<header class="top">
+ <div data-s="street"><h1>This car maps the street while everything around it is moving</h1>
+ <p class="lead">DynaNavSLAM works out where a car is, what the street looks like in 3D, and how fast nearby vehicles are going, using only cameras. Watch it do all three on a real 23-second drive.</p></div>
+ <div data-s="boxes"><h1>Four boxes swing and spin, and it keeps track of them all</h1>
+ <p class="lead">Here the camera is carried around a room while four large boxes swing on strings. Nothing holds still, including the camera. DynaNavSLAM follows each box separately and still knows where the camera is.</p></div>
+ <div class="film" id="film"><video id="vid" poster="still.jpg" muted playsinline preload="auto" aria-label="Black and white view from the car as it drives up a tree-lined street and stops at a junction"></video><canvas id="pic" hidden></canvas></div>
+</header>
+<section aria-label="3D replay">
+ <div id="stage"><p id="msg">Building the 3D street…</p></div>
+ <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="232" value="0" aria-label="Position in the drive">
+ <div class="views" role="group" aria-label="Viewpoint"><button data-v="chase" aria-pressed="true">Follow the car</button><button data-v="top" aria-pressed="false">From above</button><button data-v="eye" aria-pressed="false">Driver’s eye</button><button id="out" aria-label="Zoom out">−</button><button id="inn" aria-label="Zoom in">+</button></div></div>
+ <p class="live"><span><b id="lt"></b> <span data-s="street">into the drive</span><span data-s="boxes">into the recording</span></span><span><span data-s="street">Car speed</span><span data-s="boxes">Camera speed</span> <b id="ls"></b></span><span><span data-s="street">Driven</span><span data-s="boxes">Camera has travelled</span> <b id="ld"></b></span><span><span data-s="street">Vehicles</span><span data-s="boxes">Boxes</span> being followed <b id="lo"></b></span><span>Drag the scene to look around</span></p>
+</section>
+
+<section data-s="street" class="band"><div class="in">
+ <h2>One moment, seen three ways</h2>
+ <p class="lead">Most mapping software assumes the world holds still. On a busy street it doesn’t, and passing traffic can fool a car about its own movement. DynaNavSLAM separates the two.</p>
+ <div class="steps">
+  <figure><figcaption><h3>Spot what could be moving</h3><p>Vehicles are picked out of the image and followed from one frame to the next, so each keeps its own identity.</p></figcaption><div class="film" id="s1"><img src="still.jpg" alt="Junction with three vehicles outlined in red"></div></figure>
+  <figure><figcaption><h3>Trust what stays put</h3><p>Trees, signs, kerbs and road markings become fixed reference points. As they slide past, they reveal exactly how the car itself has moved.</p></figcaption><div class="film" id="s2"><img src="still.jpg" alt="The same junction with fixed points on trees, signs and road marked in blue"></div></figure>
+  <figure><figcaption><h3>Work out where the rest is going</h3><p>With its own motion known, whatever movement is left belongs to the other vehicles. Each red line is the path a vehicle takes through the junction.</p></figcaption><div class="film" id="s3"><img src="still.jpg" alt="The same junction with each vehicle's path drawn in red"></div></figure>
+ </div></div></section>
+
+<section data-s="street" class="band blue"><div class="in">
+ <h2>It clocks other cars to within about 2 km/h</h2>
+ <p class="lead">Average speed of every vehicle followed for at least two seconds in this drive. Seven of the eight landed within 2.2 km/h of the reference measurement. One did not.</p>
+ <div class="speeds" id="speeds"></div>
+ <p class="note">The dark car was overestimated by about 8 km/h. Speeds are measured over one-second windows and averaged. Within a drive, individual readings vary more than these averages do. The bus’s speed is right, but its estimated position was well off, so it is left out of the 3D replay.</p>
+</div></section>
+
+<section data-s="street" class="band"><div class="in">
+ <h2>Over nine drives, its average error stayed under 3 metres</h2>
+ <p class="lead"><span class="key" style="color:var(--blue)">Blue</span> is where DynaNavSLAM thought it was. <span class="key" style="color:var(--soft)">Grey</span> is where the car really was. The drives add up to 2.1 km, with no satellite positioning. The drive you just watched is in <span class="key" style="color:var(--red)">red</span>.</p>
+ <div class="drives" id="drives"></div>
+ <p class="note">Every path is drawn from a shared starting point, so small errors add up visibly towards the end. The “typically off by” figure is the average distance error after the two paths are best-fitted to each other. Each path is scaled to fill its own space.</p>
+</div></section>
+
+<section data-s="street" class="band" style="padding-top:0"><div class="in">
+ <h2>It thinks faster than the camera sees</h2>
+ <p class="lead">A new picture arrives every 100 milliseconds. The timed tracking and mapping steps take 41 on average.</p>
+ <div class="time"><div>41 ms working</div><div>59 ms to spare</div></div>
+ <p class="note">Timed on a different drive (KITTI scene 0000, 154 frames). Picking vehicles out of the image and the final clean-up of vehicle paths are done separately and are not counted.</p>
+</div></section>
+<section data-s="boxes" class="band"><div class="in">
+ <h2>One moment, seen three ways</h2>
+ <div class="trio room">
+  <figure><div class="film" id="b1"><img src="boxes-still.jpg" alt="Room with four hanging boxes, each marked with a red dot"></div><h3>Tell the boxes apart</h3><p>Each box is followed on its own. The red dots are where DynaNavSLAM places them.</p></figure>
+  <figure><div class="film" id="b2"><img src="boxes-still.jpg" alt="The same room with blue points on the walls, floor and furniture"></div><h3>Hold on to the room</h3><p>Corners and edges on the walls, floor and furniture stay put, so they show how the camera moved. These blue points illustrate the kind it relies on.</p></figure>
+  <figure><div class="film" id="b3"><img src="boxes-still.jpg" alt="The same room with a red trail showing each box's path"></div><h3>Follow every swing</h3><p>Each red trail covers three seconds of one box’s movement, drawn from this camera position.</p></figure>
+ </div></div></section>
+<section data-s="boxes" class="band blue"><div class="in">
+ <h2>It can tell how fast each box spins</h2>
+ <p class="lead">Average spin in degrees per second. A clock’s second hand turns at 6. Three of the four boxes came within 3 degrees per second of the motion-capture system in the room. Box 3 was measured too slow.</p>
+ <div class="speeds" id="spin"></div>
+ <p class="note">Spin is measured over half-second windows and averaged. Small errors do add up: by the end of the 34 seconds, its idea of each box’s total turn was off by between 15 and 62 degrees.</p>
+</div></section>
+<section data-s="boxes" class="band"><div class="in pair">
+ <div><h2>The camera’s own position was off by about 10 cm</h2>
+ <p class="lead"><span class="key" style="color:var(--blue)">Blue</span> is where DynaNavSLAM thought the camera was, seen from above. <span class="key" style="color:var(--soft)">Grey</span> is where motion capture measured it, along a 15 m path.</p><svg id="bpath" preserveAspectRatio="xMidYMid" role="img" aria-label="Estimated and measured camera path seen from above"></svg></div>
+ <div><h2>Its markers stay on the right box</h2>
+ <p class="lead">Share of frames where DynaNavSLAM’s marker lands on the box it belongs to. When box 4’s marker misses, it is usually just off the edge.</p><div class="hold" id="hold"></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><h2>About this replay</h2><div data-s="street">
+ <p>The car’s path and the vehicles’ paths are DynaNavSLAM’s own output for KITTI tracking scene 0002, lightly smoothed for display. The car shapes are illustrations placed at those positions.</p>
+ <p>DynaNavSLAM does not save its street points, so the 3D street was rebuilt for this page from the same video and DynaNavSLAM’s estimate of the camera path. It contains 139,635 points.</p>
+ <p>Footage and reference measurements: <a href="https://www.cvlibs.net/datasets/kitti/">KITTI Vision Benchmark Suite</a> by Geiger, Lenz, Stiller and Urtasun, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>. The marked-up video and 3D points made from it are shared under the same license.</p>
+</div><div data-s="boxes">
+ <p>The camera path, red markers, red trails and spin readings are DynaNavSLAM’s own output, lightly smoothed for display. It worked from a pair of black and white cameras.</p>
+ <p>The video, the 3D room and the box shapes come from a separate color and depth camera on the same rig, placed using DynaNavSLAM’s estimate of the camera path. The red markers float in front of the boxes because DynaNavSLAM judged them to be a few tens of centimetres closer than the depth camera did.</p>
+ <p>Footage and motion capture: <a href="https://robotic-esp.com/datasets/omd/">Oxford Multimotion Dataset</a> by Judd and Gammell, “swinging 4 unconstrained” sequence, first 34.5 seconds, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Marks and color adjustments were added for this page, and the adapted video and 3D data are shared under the same license.</p>
+</div></div></footer>
+<script src="run.js"></script><script src="cloud.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),N=RUN.cam.length,FX=721.5377,CX=609.5593,CY=172.854,W=1242,H=375;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const xyz=new Int16Array(bytes(CLOUD.xyz).buffer),lum=bytes(CLOUD.lum),NP=lum.length;
+const pos=f=>{const c=RUN.cam[f];return[c[3],c[7],c[11]]};
+const dist=[0];for(let i=1;i<N;i++){const a=pos(i),b=pos(i-1);dist[i]=dist[i-1]+Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}
+// world point -> pixel in frame f of the footage
+const project=(f,p)=>{const c=RUN.cam[f],x=p[0]-c[3],y=p[1]-c[7],z=p[2]-c[11],Z=c[2]*x+c[6]*y+c[10]*z;
+ return{u:FX*(c[0]*x+c[4]*y+c[8]*z)/Z+CX,v:FX*(c[1]*x+c[5]*y+c[9]*z)/Z+CY,z:Z}};
+const at=(t,f)=>f>=t.f0&&f<t.f0+t.p.length?f-t.f0:-1;
+const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+
+// boxes over footage
+const boxes=el=>RUN.tracks.map(t=>{const i=document.createElement('i');i.append(document.createElement('b'));el.append(i);return i});
+const mark=(els,f,text)=>{const seen=[],near=els[0].parentNode.clientWidth;RUN.tracks.forEach((t,n)=>{const i=at(t,f),e=els[n];let q;
+ if(i<0||(q=project(f,t.p[i])).z<4||q.u<0||q.u>W){e.style.display='none';return}
+ const w=clamp(4.6*FX/q.z,34,520),h=clamp(2*FX/q.z,22,230);
+ e.style.cssText=`display:block;left:${q.u/W*100}%;top:${q.v/H*100}%;width:${w/W*100}%;height:${h/H*100}%`;const s=text(t,i),px=(q.u-w/2)/W*near,pw=s.length*8+10,hit=seen.some(o=>px<o[0]+o[1]&&o[0]<px+pw);e.className=hit?'dn':'';if(!hit)seen.push([px,pw]);e.firstChild.textContent=s})};
+const live=boxes($('film'));live.forEach(e=>e.dataset.s='street');
+
+// three stills, frame 125
+const SF=125;mark(boxes($('s1')),SF,t=>t.name);
+const paint=(id,fn)=>{const c=document.createElement('canvas');c.width=W;c.height=H;$(id).append(c);fn(c.getContext('2d'))};
+paint('s2',g=>{g.fillStyle='#fff';g.globalAlpha=.45;g.fillRect(0,0,W,H);g.globalAlpha=1;g.fillStyle='#0b5cab';
+ const n0=CLOUD.upTo[60];for(let i=n0;i<NP;i+=2){const q=project(SF,[xyz[3*i]/100,xyz[3*i+1]/100,xyz[3*i+2]/100]);if(q.z>3&&q.z<75){const r=clamp(26/q.z,1.3,4);g.fillRect(q.u-r/2,q.v-r/2,r,r)}}});
+paint('s3',g=>{g.lineWidth=6;g.lineCap=g.lineJoin='round';
+ for(const t of RUN.tracks){const i=at(t,SF);if(i<0)continue;const P=t.p.map(p=>project(SF,[p[0],p[1]+.5,p[2]])).filter(q=>q.z>4);
+  g.strokeStyle='#ff3b3b';g.beginPath();P.forEach((q,k)=>k?g.lineTo(q.u,q.v):g.moveTo(q.u,q.v));g.stroke();
+  const a=P[P.length-6],b=P[P.length-1];if(a&&b){const h=Math.atan2(b.v-a.v,b.u-a.u);g.fillStyle='#ff3b3b';g.beginPath();g.moveTo(b.u+16*Math.cos(h),b.v+16*Math.sin(h));g.lineTo(b.u+13*Math.cos(h+2.2),b.v+13*Math.sin(h+2.2));g.lineTo(b.u+13*Math.cos(h-2.2),b.v+13*Math.sin(h-2.2));g.fill()}
+  const q=project(SF,t.p[i]);g.fillStyle='#fff';g.beginPath();g.arc(q.u,q.v,8,0,7);g.fill();g.stroke()}});
+
+// charts
+const top=Math.max(...RUN.speeds.flatMap(s=>[s[2],s[3]]));
+$('speeds').innerHTML=RUN.speeds.map((s,i)=>`<div class="${Math.abs(s[2]-s[3])>3?'off':''}"><h3>${s[1]}</h3><span><u class="a" style="width:${s[2]/top*100}%">${s[2].toFixed(1)}${i?'':' km/h, DynaNavSLAM'}</u><u class="z" style="width:${s[3]/top*100}%">${s[3].toFixed(1)}${i?'':' km/h, reference'}</u></span></div>`).join('');
+$('drives').innerHTML=RUN.drives.map(d=>{const A=d.est.concat(d.gt),X=A.map(p=>p[1]),Y=A.map(p=>p[0]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y;
+ const L=a=>'M'+a.map(p=>p[1]+' '+p[0]).join('L');
+ return`<div class="${d.s==='0002'?'on':''}"><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid" role="img" aria-label="Estimated and real path, ${Math.round(d.m)} metres"><path d="${L(d.gt)}" style="stroke:var(--soft);stroke-width:6;opacity:.45"/><path d="${L(d.est)}" style="stroke:var(--blue);stroke-width:2.5"/></svg><p><b>${Math.round(d.m)} m driven</b>, typically off by ${d.e.toFixed(1)} m</p></div>`}).join('');
+
+// Each scene supplies: n frames, fps, video, and functions that draw one moment.
+const street={n:N,fps:10,src:'drive.mp4',poster:'still.jpg',views:['Follow the car','From above','Driver’s eye'],start:88,rest:125,
+ stats:f=>[RUN.ego[f]+' km/h',Math.round(dist[f])+' m',RUN.tracks.filter(x=>at(x,f)>=0).length],marks:f=>mark(live,f,(x,i)=>x.v[i]+' km/h'),draw:null};
+let boxScene=null,cur=street;
+
+// playback: the video is the clock, with a fallback timer if it can't play
+const vid=$('vid');let t=0,playing=false,last=0,vOK=true,load=0;
+vid.addEventListener('error',()=>{if(vid.getAttribute('src'))vOK=false});
+// paint frames ourselves: some browsers keep an old frame on screen when a paused video is scrubbed
+const pic=$('pic'),pg=pic.getContext('2d'),paintVid=()=>{if(vid.readyState<2||vid.seeking||!vid.videoWidth)return;if(pic.width!==vid.videoWidth){pic.width=vid.videoWidth;pic.height=vid.videoHeight}pg.drawImage(vid,0,0);pic.hidden=false};
+for(const e of['seeked','loadeddata'])vid.addEventListener(e,paintVid);
+const setPlay=p=>{playing=p;$('play').textContent=p?'Pause':'Play';last=performance.now();if(p){if(t>=cur.n-1.5)go(0);const l=load;vid.play().catch(()=>{if(l!==load)return;vOK=vid.readyState>1&&vOK;if(vOK)setPlay(false)})}else vid.pause()};
+const go=f=>{t=clamp(f,0,cur.n-1);if(vid.readyState)vid.currentTime=(t+.5)/cur.fps};
+$('play').onclick=()=>setPlay(!playing);
+$('seek').oninput=e=>{setPlay(false);go(+e.target.value);show()};
+// load the whole video first, so scrubbing works on any web server; opened from disk, use the file directly
+const open=async sc=>{const id=++load;setPlay(false);vid.removeAttribute('src');vid.load();pic.hidden=true;cur=sc;vOK=true;vid.poster=sc.poster;$('seek').max=sc.n-1;t=still?sc.rest:sc.start;show();
+ if(!sc.url)try{const q=await fetch(sc.src);if(!q.ok)throw 0;sc.url=URL.createObjectURL(await q.blob())}catch{sc.url=sc.src}
+ if(id!==load)return;const begin=()=>{if(id!==load)return;go(t);show();if(!still)setPlay(true)};
+ vid.addEventListener('loadedmetadata',begin,{once:true});vid.src=sc.url;vid.addEventListener('error',begin,{once:true})};
+
+const show=()=>{const f=clamp(Math.floor(t),0,cur.n-1),q=cur.stats(f);$('seek').value=f;
+ $('lt').textContent=(f/cur.fps).toFixed(1)+' s';$('ls').textContent=q[0];$('ld').textContent=q[1];$('lo').textContent=q[2];paintVid();cur.marks(f);cur.draw&&cur.draw(t)};
+let make3D=null;
+
+try{
+ const st=$('stage'),R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));st.prepend(R.domElement);
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.3,900),V=THREE.Vector3;
+ S.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.85));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(-3,8,4);S.add(sun);
+ const P=new Float32Array(NP*3),col=new Float32Array(NP*3);for(let i=0;i<NP;i++){P[3*i]=xyz[3*i]/100;P[3*i+1]=-xyz[3*i+1]/100;P[3*i+2]=-xyz[3*i+2]/100}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(G,new THREE.PointsMaterial({size:.17,vertexColors:true}));pts.frustumCulled=false;S.add(pts);
+ const red=new THREE.MeshLambertMaterial(),blue=new THREE.MeshLambertMaterial(),glass=new THREE.MeshLambertMaterial({color:0x1b2733}),redL=new THREE.MeshBasicMaterial({side:2,transparent:true,opacity:.55}),blueL=new THREE.MeshBasicMaterial({side:2});
+ const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);return b};
+ const car=(m,van)=>{const g=new THREE.Group();g.add(box(1.8,.7,4.3,m,0,.65,0),box(1.6,van?1.1:.55,van?3.2:2.3,m,0,van?1.5:1.27,van?.45:.3),box(1.62,.4,van?.9:2,glass,0,van?1.5:1.24,van?-.9:.3));
+  for(const x of[-.85,.85])for(const z of[-1.35,1.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.22,18),glass);w.rotation.z=Math.PI/2;w.position.set(x,.33,z);g.add(w)}S.add(g);return g};
+ const ribbon=(p,w,m,drop,to=S)=>{const v=[],ix=[];p.forEach((a,i)=>{const b=p[Math.min(i+3,p.length-1)],c=p[Math.max(i-3,0)];let dx=b[0]-c[0],dz=b[2]-c[2],l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;v.push(a[0]-dz*w,-a[1]-drop,-(a[2]+dx*w),a[0]+dz*w,-a[1]-drop,-(a[2]-dx*w));if(i)ix.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);const o=new THREE.Mesh(g,m);o.frustumCulled=false;to.add(o);return g};
+ const egoP=RUN.cam.map((_,i)=>pos(i)),me=car(blue),path=ribbon(egoP,.35,blueL,1.6);
+ const tag=(c,k='street')=>{const s=document.createElement('span');s.className=c;s.dataset.s=k;st.append(s);return s},meTag=tag('me');meTag.textContent='Our car';
+ const cars=RUN.tracks.map(x=>({x,o:car(red,x.id===8),r:ribbon(x.p,.2,redL,.8),s:tag('')}));
+ const theme=()=>{const bg=new THREE.Color(css('--bg')),dark=bg.r+bg.g+bg.b<1.5;S.background=bg;S.fog=new THREE.Fog(bg,70,dark?210:230);
+  red.color.set(css('--red'));redL.color.set(css('--red'));blue.color.set(css('--blue'));blueL.color.set(css('--blue'));
+  for(let i=0;i<NP;i++){const l=lum[i]/255,k=dark?.3+.7*Math.sqrt(l):.05+.62*l;col[3*i]=k*(dark?.86:.95);col[3*i+1]=k*(dark?.95:1);col[3*i+2]=Math.min(1,k*(dark?1.05:1.08))}G.attributes.color.needsUpdate=true;if(boxScene&&boxScene.S)boxScene.S.background=bg};
+ theme();const mo=new MutationObserver(()=>{theme();show()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme();show()});
+ let view='chase',yaw=0,pitch=0,zoom=1,sw=1,sh=1;const eye=new V,aim=new V,tmp=new V;
+ const yawAt=f=>{const i=clamp(Math.round(f),0,N-1),c=RUN.cam[i];return Math.atan2(c[2],c[10])};
+ const put=(s,x,y,z,on)=>{tmp.set(x,y,z).project(C);if(!on||tmp.z>1||Math.abs(tmp.x)>1||Math.abs(tmp.y)>1){s.style.display='none';return}s.style.display='block';s.style.transform=`translate(${(tmp.x+1)/2*sw}px,${(1-tmp.y)/2*sh}px) translate(-50%,-110%)`};
+ street.draw=t=>{const f=Math.floor(t),k=t-f,g=Math.min(f+1,N-1),p=lerp(egoP[f],egoP[g],k),h=yawAt(t);
+  const x=p[0],y=-p[1],z=-p[2];me.visible=view!=='eye';me.position.set(x,y-1.65,z);me.rotation.y=-h;
+  G.setDrawRange(0,CLOUD.upTo[f]);path.setDrawRange(0,f*6);
+  if(view==='eye'){const a=h+yaw;C.position.set(x,y,z);C.fov=clamp(29*1.25/zoom,12,75);aim.set(x+Math.sin(a)*30,y+Math.sin(-pitch)*30,z-Math.cos(a)*30);C.up.set(0,1,0)}
+  else{const topv=view==='top',a=h+yaw+(topv?0:.32),e=clamp((topv?1.35:.36)+pitch,.08,1.5),d=(topv?92:30)*zoom,ah=topv?26:13;C.fov=45;
+   aim.set(x+Math.sin(h)*ah,y,z-Math.cos(h)*ah);C.position.set(aim.x-Math.sin(a)*Math.cos(e)*d,aim.y+Math.sin(e)*d,aim.z+Math.cos(a)*Math.cos(e)*d)}
+  C.lookAt(aim);C.updateProjectionMatrix();C.updateMatrixWorld();
+  put(meTag,x,y+.6,z,view!=='eye');
+  C.near=.3;for(const c of cars){const i=at(c.x,f),on=i>=0;c.o.visible=on;c.r.setDrawRange(0,on||f>=c.x.f0?6*Math.max(0,on?i:c.x.p.length-1):0);
+   if(on){const j=Math.min(i+1,c.x.p.length-1),q=lerp(c.x.p[i],c.x.p[j],k);c.o.position.set(q[0],-q[1]-.85,-q[2]);c.o.rotation.y=-c.x.h[i];c.s.textContent=c.x.v[i]+' km/h';put(c.s,q[0],-q[1]+1.4,-q[2],true)}else c.s.style.display='none'}
+  R.render(S,C)};
+
+ make3D=(B,sc)=>{const S=new THREE.Scene();sc.S=S;S.background=new THREE.Color(css('--bg'));R.localClippingEnabled=true;const lid=new THREE.Plane(new V(0,-1,0),1.45);
+  const cloud=(p,c,size)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));const m=new THREE.PointsMaterial({size,vertexColors:true}),o=new THREE.Points(g,m);o.frustumCulled=false;S.add(o);return{g,m}};
+  const q=new Int16Array(bytes(B.xyz).buffer),k=bytes(B.rgb),p=new Float32Array(q.length),c=new Float32Array(q.length);for(let i=0;i<q.length;i++){p[i]=q[i]/1000*(i%3?-1:1);c[i]=k[i]/255}
+  const room=cloud(p,c,.05),off=new Int8Array(bytes(B.bp).buffer),bc=new Uint16Array(bytes(B.bc).buffer),M=B.np;
+  const bx=[0,1,2,3].map(()=>cloud(new Float32Array(M*3),new Float32Array(M*3),.06));let shown=-1;
+  const cp=B.cam.map(m=>[m[3],m[7],m[11]]),way=ribbon(cp,.018,blueL,0,S);
+  const rig=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([[-1,-1],[1,-1],[1,1],[-1,1]].flatMap(([x,y],i,a)=>{const n=a[(i+1)%4],w=.24,h=.18,d=-.36;return[0,0,0,x*w,y*h,d,x*w,y*h,d,n[0]*w,n[1]*h,d]}),3)),new THREE.LineBasicMaterial());S.add(rig);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.2,.13,.1),blueL);rig.add(body);
+  const me=tag('me','boxes');me.textContent='Camera';const ball=new THREE.SphereGeometry(.06,20,14),solid=new THREE.MeshBasicMaterial({color:0xd0141e});
+  const T=B.tracks.map(x=>{const o=new THREE.Mesh(ball,solid);S.add(o);return{x,o,r:ribbon(x.p,.02,solid,0,S),s:tag('','boxes')}}),X=new V,Y=new V,Z=new V,mt=new THREE.Matrix4;
+  solid.side=2;
+  sc.draw=t=>{const f=Math.floor(t),k=t-f,g=Math.min(f+1,sc.n-1),m=lerp(B.cam[f],B.cam[g],k);
+   room.g.setDrawRange(0,B.upTo[f]);room.m.clippingPlanes=view==='top'?[lid]:null;room.m.needsUpdate=true;way.setDrawRange(0,6*f);
+   const h=Math.min(f>>1,275);if(h!==shown){shown=h;bx.forEach((b,o)=>{const c=B.boxc[o].c[h];b.g.setDrawRange(0,c?M:0);if(!c)return;const P=b.g.attributes.position,Q=b.g.attributes.color,s=(h*4+o)*M;
+     for(let i=0;i<M;i++){const j=3*(s+i),v=bc[s+i];P.array[3*i]=c[0]+off[j]/100;P.array[3*i+1]=-c[1]-off[j+1]/100;P.array[3*i+2]=-c[2]-off[j+2]/100;Q.array[3*i]=(v>>11)/31;Q.array[3*i+1]=(v>>5&63)/63;Q.array[3*i+2]=(v&31)/31}P.needsUpdate=Q.needsUpdate=true})}
+   X.set(m[0],-m[4],-m[8]).normalize();Y.set(-m[1],m[5],m[9]).normalize();Z.set(-m[2],m[6],m[10]).normalize();mt.makeBasis(X,Y,Z);
+   rig.position.set(m[3],-m[7],-m[11]);rig.quaternion.setFromRotationMatrix(mt);rig.material.color.copy(blueL.color);rig.visible=view!=='eye';
+   if(view==='eye'){C.position.copy(rig.position);C.quaternion.copy(rig.quaternion);C.rotateY(-yaw);C.rotateX(-pitch);C.fov=clamp(45.7/zoom,15,80)}
+   else{const tp=view==='top',a=yaw+(tp?-.45:.38),e=clamp((tp?.82:.16)+pitch,-.2,1.52),d=(tp?7:5.9)*zoom*(sw<600?1.3:1);C.fov=45;C.up.set(0,1,0);aim.set(0,tp?-.4:-.15,tp?-3:-2.9);C.position.set(aim.x-Math.sin(a)*Math.cos(e)*d,aim.y+Math.sin(e)*d,aim.z+Math.cos(a)*Math.cos(e)*d);C.lookAt(aim)}
+   C.updateProjectionMatrix();C.updateMatrixWorld();put(me,rig.position.x,rig.position.y+.1,rig.position.z,view!=='eye');
+   for(const c of T){const i=at(c.x,f),on=i>=0;c.o.visible=on;const a=Math.max(0,i-32);c.r.setDrawRange(6*a,on?6*(i-a):0);if(on){const q=lerp(c.x.p[i],c.x.p[Math.min(i+1,c.x.p.length-1)],k);c.o.position.set(q[0],-q[1],-q[2]);c.s.textContent='Box '+c.x.id+(sw<600?'':', '+c.x.v[i]+'°/s');put(c.s,q[0],-q[1]+.08,-q[2],true)}else c.s.style.display='none'}
+   R.render(S,C)}};
+ const ro=new ResizeObserver(()=>{sw=st.clientWidth;sh=st.clientHeight;R.setSize(sw,sh);C.aspect=sw/sh;show()});ro.observe(st);
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;yaw=pitch=0;zoom=1;document.querySelectorAll('[data-v]').forEach(o=>o.setAttribute('aria-pressed',o===b));show()});
+ $('inn').onclick=()=>{zoom=clamp(view==='eye'?zoom*1.25:zoom/1.25,.35,3);show()};$('out').onclick=()=>{zoom=clamp(view==='eye'?zoom/1.25:zoom*1.25,.35,3);show()};
+ let drag=null;st.onpointerdown=e=>{drag=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*(view==='eye'?-.003:.006);pitch=clamp(pitch+(e.clientY-drag[1])*.004,-1.4,1.3);drag=[e.clientX,e.clientY];if(!playing)show()};st.onpointerup=st.onpointercancel=()=>drag=null;
+ $('msg').textContent='';
+}catch(e){console.error(e);street.draw=null;$('msg').textContent='The 3D view needs WebGL, which this browser has turned off. The video above still shows the tracked vehicles.'}
+
+const tick=now=>{if(playing){const old=t,n=cur.n;if(vOK&&!vid.paused)t=clamp(vid.currentTime*cur.fps,0,n-1);else if(!vOK)t=Math.min(n-1,t+(now-last)*cur.fps/1000);if(t>=n-1.2||vid.ended){t=n-1;setPlay(false)}if(t!==old)show()}last=now;requestAnimationFrame(tick)};
+
+// second scene: data is 7.5 MB, so it loads only when chosen
+const getBoxes=async()=>{let src='boxes.js';const say=x=>$('msg').textContent=x;say('Loading the room…');
+ try{const q=await fetch(src);if(!q.ok)throw 0;const rd=q.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say(`Loading the room, ${(n/1e6).toFixed(1)} of 7.6 MB`)}src=URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))}catch{}
+ await new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});say('');return BOXES};
+const buildBoxes=B=>{const D=[.08992404268726646,-.19299690318419144,-.00989017616746251,.0032348666428874432],[fx,fy,cx,cy]=B.K,n=B.cam.length;
+ const px=(f,p)=>{const c=B.cam[f],x=p[0]-c[3],y=p[1]-c[7],z=p[2]-c[11],Z=c[2]*x+c[6]*y+c[10]*z,a=(c[0]*x+c[4]*y+c[8]*z)/Z,b=(c[1]*x+c[5]*y+c[9]*z)/Z,r=a*a+b*b,k=1+D[0]*r+D[1]*r*r;return{u:fx*(a*k+2*D[2]*a*b+D[3]*(r+2*a*a))+cx,v:fy*(b*k+D[2]*(r+2*b*b)+2*D[3]*a*b)+cy,z:Z}};
+ const dots=el=>B.tracks.map(()=>{const i=document.createElement('i');i.className='dot';i.dataset.s='boxes';i.append(document.createElement('b'));el.append(i);return i});
+ const put=(els,f,text)=>B.tracks.forEach((x,k)=>{const i=at(x,f),e=els[k],q=i>=0&&px(f,x.p[i]);if(!q||q.u<0||q.u>640||q.v<0||q.v>480){e.style.display='none';return}e.style.cssText=`display:block;left:${q.u/6.4}%;top:${q.v/4.8}%`;e.firstChild.textContent=text(x,i)});
+ const L=dots($('film')),go=[0];for(let i=1;i<n;i++){const a=B.cam[i],b=B.cam[i-1];go[i]=go[i-1]+Math.hypot(a[3]-b[3],a[7]-b[7],a[11]-b[11])}
+ const SF=B.still;put(dots($('b1')),SF,x=>'Box '+x.id);
+ const cv=(id,fn)=>{const c=document.createElement('canvas');c.width=640;c.height=480;$(id).append(c);fn(c.getContext('2d'))};
+ cv('b2',g=>{g.fillStyle='#fff';g.globalAlpha=.5;g.fillRect(0,0,640,480);g.globalAlpha=1;g.fillStyle='#0b5cab';for(const[x,y]of B.feat){g.beginPath();g.arc(x,y,3,0,7);g.fill()}});
+ cv('b3',g=>{g.lineCap=g.lineJoin='round';for(const x of B.tracks){const i=at(x,SF),P=x.p.slice(Math.max(0,i-24),i+25).map(p=>px(SF,p));for(const[w,c]of[[11,'#fff'],[6,'#d0141e']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();P.forEach((q,k)=>k?g.lineTo(q.u,q.v):g.moveTo(q.u,q.v));g.stroke()}}});
+ const m=Math.max(...B.spin.flatMap(s=>[s[1],s[2]]));$('spin').innerHTML=B.spin.map((s,i)=>`<div class="${Math.abs(s[1]-s[2])>5?'off':''}"><h3>Box ${s[0]}</h3><span><u class="a" style="width:${s[1]/m*100}%">${s[1].toFixed(1)}${i?'':', DynaNavSLAM'}</u><u class="z" style="width:${s[2]/m*100}%">${s[2].toFixed(1)}${i?'':', motion capture'}</u></span></div>`).join('');
+ $('hold').innerHTML=[100,100,100,67].map((v,i)=>`<div><span>Box ${i+1}</span><u style="background-size:${v}% 100%"></u><span>${v}%</span></div>`).join('');
+ const A=B.est.concat(B.gt),X=A.map(p=>p[0]),Y=A.map(p=>-p[1]),x0=Math.min(...X),y0=Math.min(...Y),d=a=>'M'+a.map(p=>p[0]+' '+-p[1]).join('L'),sv=$('bpath');sv.setAttribute('viewBox',`${x0} ${y0} ${Math.max(...X)-x0} ${Math.max(...Y)-y0}`);sv.style.overflow='visible';
+ sv.innerHTML=`<path d="${d(B.gt)}" style="stroke:var(--soft);stroke-width:6;opacity:.45"/><path d="${d(B.est)}" style="stroke:var(--blue);stroke-width:2.5"/>`;
+ const sc={n,fps:16,src:'boxes.mp4',poster:'boxes-still.jpg',views:['Behind the camera','From above','Camera’s eye'],start:0,rest:60,stats:f=>[B.ego[f].toFixed(1)+' m/s',go[f].toFixed(1)+' m',B.tracks.filter(x=>at(x,f)>=0).length],marks:f=>put(L,f,(x,i)=>x.v[i]+'°/s'),draw:null};
+ if(make3D)make3D(B,sc);return sc};
+let want='';
+const choose=async name=>{if(name===want)return;want=name;setPlay(false);document.body.dataset.scene=name;document.querySelectorAll('[data-scene-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sceneBtn===name));
+ if(name==='boxes'&&!boxScene)try{const B=await getBoxes();if(!boxScene)boxScene=buildBoxes(B)}catch(e){console.error(e);$('msg').textContent='The boxes scene did not load. Reload the page to try again.';want='';return}
+ if(want!==name)return;const sc=name==='boxes'?boxScene:street;document.querySelectorAll('[data-v]').forEach((b,i)=>b.textContent=sc.views[i]);document.querySelector('[data-v=chase]').click();open(sc)};
+document.querySelectorAll('[data-scene-btn]').forEach(b=>b.onclick=()=>{try{history.replaceState(null,'','#'+b.dataset.sceneBtn)}catch{}choose(b.dataset.sceneBtn)});
+const route=()=>choose(location.hash==='#boxes'?'boxes':'street');addEventListener('hashchange',route);route();
+requestAnimationFrame(tick);
+}
+</script></body></html>
